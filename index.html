@@ -15,6 +15,8 @@
       --soft: #555;
       --head: 'Montserrat', Arial, sans-serif;
       --body: 'Inter', Arial, sans-serif;
+      /* page width: grows with the screen, small gutter on each side */
+      --wrap: min(1560px, calc(100% - 2 * clamp(20px, 3.5vw, 64px)));
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -39,7 +41,7 @@
       top: 14px;
       left: 50%;
       transform: translateX(-50%);
-      width: min(1180px, calc(100% - 32px));
+      width: var(--wrap);
       z-index: 100;
       display: flex;
       justify-content: space-between;
@@ -93,11 +95,11 @@
 
     /* ---------- Hero ---------- */
     .hero {
-      max-width: 1180px;
+      width: var(--wrap);
       margin: 0 auto;
-      padding: 150px 24px 90px;
+      padding: 150px 0 90px;
       display: grid;
-      grid-template-columns: 1.15fr 1fr;
+      grid-template-columns: 1.3fr 1fr;
       gap: 60px;
       align-items: center;
     }
@@ -111,6 +113,9 @@
     .hero .btns { display: flex; gap: 14px; flex-wrap: wrap; }
 
     .hero-panel {
+      width: 100%;
+      max-width: 500px;
+      justify-self: end;
       background: #ffefd9;
       border-radius: 36px;
       padding: 34px;
@@ -124,22 +129,22 @@
 
     /* ---------- Stacked sticky cards ---------- */
     .stack-title {
-      max-width: 1180px;
+      width: var(--wrap);
       margin: 0 auto;
-      padding: 40px 24px 30px;
+      padding: 40px 0 30px;
       scroll-margin-top: 100px;
     }
     .stack-title h2 { font-size: clamp(30px, 4vw, 48px); }
     .stack-title p { color: var(--soft); margin-top: 8px; }
 
-    .stack { padding: 0 16px 80px; }
+    .stack { padding: 0 0 80px; width: calc(var(--wrap) + 2 * clamp(0px, 2vw, 40px)); margin: 0 auto; }
 
     .card {
       /* --i is set on each card: 0, 1, 2 ... */
       position: sticky;
       top: calc(110px + var(--i) * 22px);
       /* each new card is a bit wider than the one under it, like Casa */
-      width: calc(100% - 2 * clamp(0px, 7vw - var(--i) * 1.1vw, 180px));
+      width: calc(100% - 2 * clamp(0px, 4.5vw - var(--i) * 0.8vw, 120px));
       min-height: calc(100vh - 150px - var(--i) * 22px);
       margin: 0 auto 60px;
       border-radius: 56px;
@@ -242,16 +247,16 @@
 
     /* ---------- Experience / Education ---------- */
     .section {
-      max-width: 1180px;
+      width: var(--wrap);
       margin: 0 auto;
-      padding: 40px 24px 70px;
+      padding: 40px 0 70px;
       scroll-margin-top: 100px;
     }
     .section h2 { font-size: clamp(30px, 4vw, 48px); margin-bottom: 30px; }
 
     .timeline {
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
       gap: 22px;
     }
     .t-card {
@@ -371,9 +376,8 @@
 
     /* ---------- Contact ---------- */
     .contact {
-      max-width: 1180px;
+      width: var(--wrap);
       margin: 20px auto 30px;
-      padding: 0 16px;
       scroll-margin-top: 100px;
     }
     .contact-inner {
