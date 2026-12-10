@@ -266,6 +266,15 @@
       transition: transform 0.25s;
     }
     .t-card:hover { transform: translateY(-4px); }
+    .t-card .org-logo {
+      display: inline-flex;
+      align-items: center;
+      background: #fff;
+      border-radius: 14px;
+      padding: 8px 14px;
+      margin-bottom: 16px;
+    }
+    .t-card .org-logo img { height: 34px; width: auto; max-width: 150px; object-fit: contain; }
     .t-card .when { font-size: 14px; font-weight: 600; color: var(--red); margin-bottom: 10px; }
     .t-card h3 { font-size: 21px; margin-bottom: 4px; }
     .t-card .org { font-weight: 600; color: var(--soft); margin-bottom: 12px; }
@@ -542,7 +551,7 @@
       </div>
       <div class="panel">
         <!-- Paste the YouTube video ID for the KneeSight demo between the quotes, e.g. data-yt="aBc123XyZ_0" -->
-        <a class="thumb" data-yt="">
+        <a class="thumb" data-yt="2mgpfbcdGtw">
         <!-- Add a Grad-CAM output or Isaac Sim screenshot -->
         <img src="kneesight.jpg" alt="KneeSight" onerror="this.outerHTML='<div class=ph>KneeSight</div>'">
           <span class="play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span>
@@ -586,7 +595,7 @@
       </div>
       <div class="panel">
         <!-- Paste the YouTube video ID for the hybrid robot demo between the quotes, e.g. data-yt="aBc123XyZ_0" -->
-        <a class="thumb" data-yt="">
+        <a class="thumb" data-yt="LgOzKSvanHc">
         <!-- Add a photo or sim screenshot of the hybrid robot -->
         <img src="hybrid-robot.jpg" alt="Hybrid aerial-ground robot" onerror="this.outerHTML='<div class=ph>Drive + Fly</div>'">
           <span class="play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span>
@@ -662,13 +671,13 @@
         <p>Rust + ROS2 autonomy stack for a hybrid ground/aerial robot, plus quadruped gait research.</p>
       </div>
       <div class="t-card purple">
-        <!-- TODO: put your real end month here -->
-        <div class="when">Mar — [Month] 2026</div>
+        <div class="when">Mar — Aug 2026</div>
         <h3>Robotics &amp; ML Engineer, Founding Team</h3>
         <div class="org">ParetoLabs (Deepsyche) · Remote</div>
         <p>Low-latency neural inference, ROS2 integration, and action detection models with SAM and VideoMAE. <a href="https://cortif.ai" target="_blank">Website</a></p>
       </div>
       <div class="t-card blue">
+        <div class="org-logo"><img src="ibm-logo.png" alt="IBM logo" onerror="this.parentNode.remove()"></div>
         <div class="when">May — Jun 2023</div>
         <h3>AI Analyst Intern</h3>
         <div class="org">IBM</div>
@@ -679,12 +688,14 @@
     <h2 style="margin-top:60px">Education</h2>
     <div class="timeline">
       <div class="t-card peach">
+        <div class="org-logo"><img src="iit-logo.png" alt="Illinois Tech logo" onerror="this.parentNode.remove()"></div>
         <div class="when">2024 — 2026</div>
         <h3>MS, Autonomous Systems and Robotics</h3>
         <div class="org">Illinois Institute of Technology</div>
         <p>Control systems, path planning, motion control, deep learning and simulation.</p>
       </div>
       <div class="t-card pink">
+        <div class="org-logo"><img src="vit-logo.png" alt="VIT logo" onerror="this.parentNode.remove()"></div>
         <div class="when">2020 — 2024</div>
         <h3>B.Tech, CSE (AI and Robotics)</h3>
         <div class="org">Vellore Institute of Technology</div>
