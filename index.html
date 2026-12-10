@@ -138,14 +138,15 @@
       /* --i is set on each card: 0, 1, 2 ... */
       position: sticky;
       top: calc(110px + var(--i) * 22px);
-      max-width: calc(1060px + var(--i) * 26px);
-      min-height: 72vh;
+      /* each new card is a bit wider than the one under it, like Casa */
+      width: calc(100% - 2 * clamp(0px, 7vw - var(--i) * 1.1vw, 180px));
+      min-height: calc(100vh - 150px - var(--i) * 22px);
       margin: 0 auto 60px;
       border-radius: 56px;
-      padding: 70px 64px;
+      padding: 64px clamp(36px, 5vw, 80px);
       display: grid;
-      grid-template-columns: 1fr 1.05fr;
-      gap: 50px;
+      grid-template-columns: 0.9fr 1.1fr;
+      gap: clamp(32px, 4vw, 64px);
       align-items: center;
       background: var(--bg);
       box-shadow: 0 -6px 30px rgba(0, 0, 0, 0.04);
@@ -168,16 +169,15 @@
     .panel {
       background: var(--panel);
       border-radius: 40px;
-      padding: 34px;
-      height: 100%;
-      min-height: 360px;
+      padding: clamp(22px, 2.6vw, 40px);
       display: flex;
       align-items: center;
       justify-content: center;
+      min-height: 320px;
     }
     .panel img {
       width: 100%;
-      max-height: 420px;
+      aspect-ratio: 16 / 10;
       object-fit: cover;
       border-radius: 22px;
       box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
@@ -421,6 +421,7 @@
       .btn { padding: 10px 18px; font-size: 14px; }
       .card {
         top: calc(84px + var(--i) * 12px);
+        width: 100%;
         min-height: auto;
         padding: 34px 24px;
         border-radius: 30px;
