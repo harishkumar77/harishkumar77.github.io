@@ -3,963 +3,832 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Harish Kumar — Robotics Engineer</title>
-  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet">
+  <title>Harish Kumar Kaliyappan — Robotics Engineer</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
   <style>
     :root {
-      --bg: #050a12;
-      --surface: #0b1220;
-      --card: #0f1a2e;
-      --card-border: rgba(0,200,255,0.12);
-      --accent: #00c8ff;
-      --accent2: #7b2fff;
-      --accent3: #00ffb2;
-      --text: #e8f0fe;
-      --muted: #7a8fa8;
-      --font-display: 'Syne', sans-serif;
-      --font-body: 'DM Sans', sans-serif;
+      --red: #e3443a;
+      --red-dark: #c7362d;
+      --ink: #262626;
+      --soft: #555;
+      --head: 'Montserrat', Arial, sans-serif;
+      --body: 'Inter', Arial, sans-serif;
     }
 
-    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-
+    * { box-sizing: border-box; margin: 0; padding: 0; }
     html { scroll-behavior: smooth; }
 
     body {
-      background: var(--bg);
-      color: var(--text);
-      font-family: var(--font-body);
-      font-size: 15px;
-      line-height: 1.7;
-      overflow-x: hidden;
+      background: #fff;
+      color: var(--ink);
+      font-family: var(--body);
+      font-size: 17px;
+      line-height: 1.6;
     }
 
-    /* ── Animated background grid ── */
-    body::before {
-      content: '';
-      position: fixed;
-      inset: 0;
-      background-image:
-        linear-gradient(rgba(0,200,255,0.03) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(0,200,255,0.03) 1px, transparent 1px);
-      background-size: 60px 60px;
-      pointer-events: none;
-      z-index: 0;
-    }
+    a { color: inherit; }
+    img { display: block; max-width: 100%; }
 
-    /* ── Glowing orbs ── */
-    .orb {
-      position: fixed;
-      border-radius: 50%;
-      filter: blur(120px);
-      opacity: 0.18;
-      pointer-events: none;
-      z-index: 0;
-      animation: drift 20s ease-in-out infinite alternate;
-    }
-    .orb-1 { width: 600px; height: 600px; background: var(--accent2); top: -200px; left: -200px; }
-    .orb-2 { width: 500px; height: 500px; background: var(--accent); bottom: -150px; right: -100px; animation-delay: -8s; }
-    .orb-3 { width: 300px; height: 300px; background: var(--accent3); top: 50%; left: 40%; animation-delay: -4s; }
+    h1, h2, h3 { font-family: var(--head); font-weight: 800; line-height: 1.12; }
 
-    @keyframes drift {
-      from { transform: translate(0, 0) scale(1); }
-      to   { transform: translate(40px, 30px) scale(1.08); }
-    }
-
-    /* ── Navbar ── */
+    /* ---------- Floating navbar ---------- */
     .navbar {
       position: fixed;
-      top: 0; left: 0; right: 0;
+      top: 14px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: min(1180px, calc(100% - 32px));
       z-index: 100;
       display: flex;
-      align-items: center;
       justify-content: space-between;
-      padding: 18px 60px;
-      background: rgba(5,10,18,0.7);
-      backdrop-filter: blur(20px);
-      border-bottom: 1px solid var(--card-border);
-    }
-
-    .logo-text {
-      font-family: var(--font-display);
-      font-weight: 800;
-      font-size: 20px;
-      background: linear-gradient(90deg, var(--accent), var(--accent2));
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-      letter-spacing: 0.5px;
-    }
-
-    .nav-links {
-      list-style: none;
-      display: flex;
-      gap: 36px;
-    }
-
-    .nav-links a {
-      text-decoration: none;
-      font-family: var(--font-display);
-      font-weight: 600;
-      font-size: 13px;
-      letter-spacing: 1.5px;
-      text-transform: uppercase;
-      color: var(--muted);
-      transition: color 0.3s;
-    }
-    .nav-links a:hover { color: var(--accent); }
-
-    /* Mobile menu toggle */
-    .menu-toggle {
-      display: none;
-      flex-direction: column;
-      gap: 5px;
-      cursor: pointer;
-      padding: 4px;
-      background: none;
-      border: none;
-    }
-    .menu-toggle span {
-      display: block;
-      width: 24px;
-      height: 2px;
-      background: var(--accent);
-      border-radius: 2px;
-      transition: all 0.3s;
-    }
-    .menu-toggle.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
-    .menu-toggle.open span:nth-child(2) { opacity: 0; }
-    .menu-toggle.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
-
-    /* ── Hero ── */
-    .hero {
-      position: relative;
-      z-index: 1;
-      min-height: 100vh;
-      display: flex;
       align-items: center;
-      padding: 120px 60px 80px;
-    }
-
-    .hero-inner {
-      max-width: 800px;
-    }
-
-    .hero-tag {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      background: rgba(0,200,255,0.08);
-      border: 1px solid rgba(0,200,255,0.2);
-      border-radius: 100px;
-      padding: 6px 16px;
-      font-size: 12px;
-      font-weight: 500;
-      letter-spacing: 2px;
-      text-transform: uppercase;
-      color: var(--accent);
-      margin-bottom: 28px;
-      animation: fadeUp 0.8s ease both;
-    }
-
-    .hero-tag::before {
-      content: '';
-      width: 6px; height: 6px;
-      border-radius: 50%;
-      background: var(--accent3);
-      animation: blink 2s ease infinite;
-    }
-
-    @keyframes blink {
-      0%, 100% { opacity: 1; }
-      50% { opacity: 0.2; }
-    }
-
-    .hero h1 {
-      font-family: var(--font-display);
-      font-size: clamp(38px, 6vw, 80px);
-      font-weight: 800;
-      line-height: 1.05;
-      letter-spacing: -1px;
-      margin-bottom: 12px;
-      animation: fadeUp 0.8s 0.1s ease both;
-    }
-
-    .hero h1 .line1 { color: var(--text); }
-    .hero h1 .line2 {
-      background: linear-gradient(90deg, var(--accent), var(--accent2), var(--accent3));
-      background-size: 200%;
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-      animation: shimmer 4s linear infinite, fadeUp 0.8s 0.2s ease both;
-    }
-
-    @keyframes shimmer {
-      0% { background-position: 0%; }
-      100% { background-position: 200%; }
-    }
-
-    .hero-sub {
-      font-size: 18px;
-      font-weight: 300;
-      color: var(--muted);
-      max-width: 560px;
-      margin-bottom: 44px;
-      animation: fadeUp 0.8s 0.3s ease both;
-    }
-
-    .hero-sub span { color: var(--text); font-weight: 400; }
-
-    .hero-buttons {
-      display: flex;
-      gap: 16px;
-      flex-wrap: wrap;
-      animation: fadeUp 0.8s 0.4s ease both;
-    }
-
-    @keyframes fadeUp {
-      from { opacity: 0; transform: translateY(24px); }
-      to   { opacity: 1; transform: translateY(0); }
-    }
-
-    /* ── Buttons ── */
-    .btn {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      padding: 13px 28px;
-      border-radius: 8px;
-      font-family: var(--font-display);
-      font-weight: 700;
-      font-size: 13px;
-      letter-spacing: 0.5px;
-      text-decoration: none;
-      transition: all 0.3s;
-      cursor: pointer;
-      border: none;
-    }
-
-    .btn-primary {
-      background: linear-gradient(135deg, var(--accent), var(--accent2));
-      color: #fff;
-      box-shadow: 0 0 30px rgba(0,200,255,0.25);
-    }
-    .btn-primary:hover {
-      transform: translateY(-2px);
-      box-shadow: 0 0 50px rgba(0,200,255,0.4);
-    }
-
-    .btn-secondary {
-      background: transparent;
-      color: var(--accent);
-      border: 1.5px solid rgba(0,200,255,0.35);
-    }
-    .btn-secondary:hover {
-      background: rgba(0,200,255,0.08);
-      border-color: var(--accent);
-      transform: translateY(-2px);
-    }
-
-    /* ── Sections ── */
-    section {
-      position: relative;
-      z-index: 1;
-      padding: 100px 60px;
-      max-width: 100%;
-    }
-
-    .section-label {
-      font-family: var(--font-display);
-      font-size: 11px;
-      font-weight: 700;
-      letter-spacing: 4px;
-      text-transform: uppercase;
-      color: var(--accent);
-      margin-bottom: 12px;
-      display: flex;
-      align-items: center;
-      gap: 12px;
-    }
-    .section-label::after {
-      content: '';
-      flex: 1;
-      max-width: 60px;
-      height: 1px;
-      background: var(--accent);
-      opacity: 0.4;
-    }
-
-    .section-title {
-      font-family: var(--font-display);
-      font-size: clamp(28px, 4vw, 52px);
-      font-weight: 800;
-      letter-spacing: -0.5px;
-      margin-bottom: 60px;
-      line-height: 1.1;
-    }
-
-    /* ── About ── */
-    .about-grid {
-      display: grid;
-      grid-template-columns: 1fr 340px;
-      gap: 80px;
-      align-items: center;
-      width: 100%;
-    }
-
-    .about-text p {
-      font-size: 17px;
-      color: var(--muted);
-      line-height: 1.9;
-    }
-
-    .about-text p span { color: var(--text); }
-
-    .profile-wrap {
-      position: relative;
-    }
-
-    .profile-wrap::before {
-      content: '';
-      position: absolute;
-      inset: -3px;
-      border-radius: 20px;
-      background: linear-gradient(135deg, var(--accent), var(--accent2), var(--accent3));
-      z-index: -1;
-      opacity: 0.7;
-    }
-
-    .profile-wrap img {
-      width: 100%;
+      padding: 14px 18px 14px 26px;
+      background: #fff;
       border-radius: 18px;
+      box-shadow: 0 6px 28px rgba(0, 0, 0, 0.08);
+      transition: transform 0.35s ease;
+    }
+    .navbar.nav-hidden { transform: translate(-50%, -140%); }
+
+    .logo {
+      font-family: var(--head);
+      font-weight: 800;
+      font-size: 24px;
+      color: var(--red);
+      text-decoration: none;
+      letter-spacing: -0.5px;
+    }
+    .logo small {
       display: block;
-      filter: brightness(0.95) saturate(1.1);
+      font-size: 9px;
+      letter-spacing: 1.5px;
+      color: var(--ink);
+      margin-top: -4px;
     }
 
-    /* ── Skills ── */
-    #skills { background: transparent; }
-
-    .skills-grid {
-      display: grid;
-      grid-template-columns: repeat(7, 1fr);
-      gap: 16px;
+    .nav-right { display: flex; align-items: center; gap: 30px; }
+    .nav-right a.link {
+      text-decoration: none;
+      font-size: 16px;
+      color: var(--ink);
     }
+    .nav-right a.link:hover { color: var(--red); }
 
-    .skill-card {
-      background: var(--card);
-      border: 1px solid var(--card-border);
-      border-radius: 16px;
-      padding: 24px 16px;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 12px;
-      transition: all 0.3s;
-      cursor: default;
-    }
-
-    .skill-card:hover {
-      border-color: rgba(0,200,255,0.4);
-      transform: translateY(-4px);
-      box-shadow: 0 12px 40px rgba(0,200,255,0.1);
-      background: rgba(15,26,46,0.9);
-    }
-
-    .skill-card img {
-      width: 44px;
-      height: 44px;
-      object-fit: contain;
-    }
-
-    .skill-card h4 {
-      font-family: var(--font-display);
-      font-size: 12px;
+    .btn {
+      display: inline-block;
+      text-decoration: none;
+      font-family: var(--head);
       font-weight: 700;
-      letter-spacing: 0.5px;
-      color: var(--muted);
+      font-size: 15px;
+      padding: 12px 24px;
+      border-radius: 10px;
+      transition: background 0.2s, transform 0.2s;
     }
+    .btn-red { background: var(--red); color: #fff; }
+    .btn-red:hover { background: var(--red-dark); transform: translateY(-1px); }
+    .btn-line { border: 2px solid var(--ink); color: var(--ink); padding: 10px 22px; }
+    .btn-line:hover { background: var(--ink); color: #fff; }
 
-    /* ── Cards Grid (Education, Experience, Projects) ── */
-    .cards-grid {
+    /* ---------- Hero ---------- */
+    .hero {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 150px 24px 90px;
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 24px;
+      grid-template-columns: 1.15fr 1fr;
+      gap: 60px;
+      align-items: center;
+    }
+    .hero .hello {
+      font-weight: 600;
+      color: var(--red);
+      margin-bottom: 14px;
+    }
+    .hero h1 { font-size: clamp(38px, 5vw, 64px); margin-bottom: 22px; }
+    .hero p.sub { font-size: 19px; color: var(--soft); max-width: 540px; margin-bottom: 32px; }
+    .hero .btns { display: flex; gap: 14px; flex-wrap: wrap; }
+
+    .hero-panel {
+      background: #ffefd9;
+      border-radius: 36px;
+      padding: 34px;
+    }
+    .hero-panel img {
+      width: 100%;
+      aspect-ratio: 4 / 5;
+      object-fit: cover;
+      border-radius: 24px;
     }
 
-    /* Experience only has 2 cards — make them wider */
-    #experience .cards-grid {
-      grid-template-columns: repeat(2, 1fr);
+    /* ---------- Stacked sticky cards ---------- */
+    .stack-title {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 40px 24px 30px;
+      scroll-margin-top: 100px;
     }
+    .stack-title h2 { font-size: clamp(30px, 4vw, 48px); }
+    .stack-title p { color: var(--soft); margin-top: 8px; }
+
+    .stack { padding: 0 16px 80px; }
 
     .card {
-      background: var(--card);
-      border: 1px solid var(--card-border);
-      border-radius: 20px;
-      overflow: hidden;
-      display: flex;
-      flex-direction: column;
-      transition: all 0.35s;
+      /* --i is set on each card: 0, 1, 2 ... */
+      position: sticky;
+      top: calc(110px + var(--i) * 22px);
+      max-width: calc(1060px + var(--i) * 26px);
+      min-height: 72vh;
+      margin: 0 auto 60px;
+      border-radius: 56px;
+      padding: 70px 64px;
+      display: grid;
+      grid-template-columns: 1fr 1.05fr;
+      gap: 50px;
+      align-items: center;
+      background: var(--bg);
+      box-shadow: 0 -6px 30px rgba(0, 0, 0, 0.04);
     }
 
-    .card:hover {
-      border-color: rgba(0,200,255,0.35);
-      transform: translateY(-6px);
-      box-shadow: 0 20px 60px rgba(0,0,0,0.4), 0 0 0 1px rgba(0,200,255,0.1);
+    .card .tag {
+      display: inline-block;
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: 0.5px;
+      padding: 5px 14px;
+      border-radius: 100px;
+      background: rgba(255, 255, 255, 0.7);
+      margin-bottom: 18px;
     }
+    .card h3 { font-size: clamp(28px, 3.2vw, 46px); margin-bottom: 18px; }
+    .card p { font-size: 18px; color: #3d3d3d; margin-bottom: 26px; max-width: 520px; }
+    .card .links { display: flex; gap: 12px; flex-wrap: wrap; }
 
-    .card-img {
-      width: 100%;
-      height: 200px;
-      object-fit: cover;
-      display: block;
-    }
-
-    /* ── FIX: ParetoLabs card image placeholder ── */
-    .card-img-placeholder {
-      width: 100%;
-      height: 200px;
+    .panel {
+      background: var(--panel);
+      border-radius: 40px;
+      padding: 34px;
+      height: 100%;
+      min-height: 360px;
       display: flex;
       align-items: center;
       justify-content: center;
-      background: linear-gradient(135deg, #0f2027, #203a43, #1a1a3e);
     }
-
-    .card-body {
-      padding: 24px;
-      flex: 1;
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
+    .panel img {
+      width: 100%;
+      max-height: 420px;
+      object-fit: cover;
+      border-radius: 22px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
     }
-
-    .card-date {
-      font-family: var(--font-display);
-      font-size: 11px;
-      font-weight: 700;
-      letter-spacing: 2px;
-      text-transform: uppercase;
-      color: var(--accent);
-    }
-
-    .card-title {
-      font-family: var(--font-display);
-      font-size: 15px;
-      font-weight: 700;
-      color: var(--text);
-      line-height: 1.4;
-    }
-
-    .card-desc {
-      font-size: 13.5px;
-      color: var(--muted);
-      line-height: 1.75;
-      flex: 1;
-    }
-
-    .card-buttons {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-      margin-top: 8px;
-    }
-
-    .card-buttons .btn {
-      padding: 9px 18px;
-      font-size: 12px;
-    }
-
-    /* ── Divider ── */
-    .divider {
-      border: none;
-      height: 1px;
-      background: linear-gradient(90deg, transparent, var(--card-border), transparent);
-      margin: 0 60px;
-    }
-
-    /* ── Footer ── */
-    footer {
-      position: relative;
-      z-index: 1;
+    .panel .ph {
+      font-family: var(--head);
+      font-weight: 800;
+      font-size: 30px;
+      color: rgba(0, 0, 0, 0.18);
       text-align: center;
-      padding: 48px 60px;
-      border-top: 1px solid var(--card-border);
-      color: var(--muted);
+    }
+
+    /* YouTube thumbnails */
+    .thumb {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      color: inherit;
+      text-decoration: none;
+    }
+    .thumb .play, .thumb .watch { display: none; }
+    .thumb.has-video { cursor: pointer; }
+    .thumb.has-video img { aspect-ratio: 16 / 9; }
+    .thumb.has-video .play {
+      display: flex;
+      position: absolute;
+      top: 50%; left: 50%;
+      width: 78px; height: 78px;
+      margin: -39px 0 0 -39px;
+      border-radius: 50%;
+      background: var(--red);
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 8px 26px rgba(227, 68, 58, 0.45);
+      transition: transform 0.25s ease;
+    }
+    .thumb.has-video .play svg { width: 34px; height: 34px; fill: #fff; margin-left: 4px; }
+    .thumb.has-video:hover .play { transform: scale(1.1); }
+    .thumb.has-video .watch {
+      display: block;
+      position: absolute;
+      left: 16px; bottom: 16px;
+      background: #fff;
+      border-radius: 10px;
+      padding: 6px 12px;
+      font-family: var(--head);
+      font-weight: 700;
       font-size: 13px;
     }
+    .thumb.has-video img { transition: filter 0.25s; }
+    .thumb.has-video:hover img { filter: brightness(0.9); }
 
-    footer span { color: var(--accent); }
+    /* Colour pairs (card background / inner panel) */
+    .peach  { --bg: #fff1de; --panel: #ffdcb0; }
+    .green  { --bg: #ddf8ea; --panel: #b5eed0; }
+    .blue   { --bg: #e1f0fc; --panel: #b8e2fa; }
+    .purple { --bg: #f3e6fd; --panel: #e4d1fb; }
+    .pink   { --bg: #fde8ee; --panel: #f9cbd8; }
+    .yellow { --bg: #fdf6d8; --panel: #f6e6a0; }
 
-    /* ── Scroll reveal ── */
-    .reveal {
-      opacity: 0;
-      transform: translateY(30px);
-      transition: opacity 0.7s ease, transform 0.7s ease;
+    /* ---------- Experience / Education ---------- */
+    .section {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 40px 24px 70px;
+      scroll-margin-top: 100px;
     }
-    .reveal.visible {
-      opacity: 1;
-      transform: translateY(0);
+    .section h2 { font-size: clamp(30px, 4vw, 48px); margin-bottom: 30px; }
+
+    .timeline {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 22px;
+    }
+    .t-card {
+      border-radius: 32px;
+      padding: 32px;
+      background: var(--bg);
+      transition: transform 0.25s;
+    }
+    .t-card:hover { transform: translateY(-4px); }
+    .t-card .when { font-size: 14px; font-weight: 600; color: var(--red); margin-bottom: 10px; }
+    .t-card h3 { font-size: 21px; margin-bottom: 4px; }
+    .t-card .org { font-weight: 600; color: var(--soft); margin-bottom: 12px; }
+    .t-card p { font-size: 15.5px; color: #3d3d3d; }
+    .t-card a { color: var(--red); font-weight: 600; }
+
+    /* ---------- Skills ---------- */
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 22px;
+      margin-bottom: 22px;
+    }
+    .stat {
+      border: 2px solid #eee;
+      border-radius: 28px;
+      padding: 26px 28px;
+    }
+    .stat b {
+      display: block;
+      font-family: var(--head);
+      font-weight: 800;
+      font-size: 44px;
+      line-height: 1;
+      color: var(--red);
+      margin-bottom: 8px;
+    }
+    .stat span { font-size: 15px; color: var(--soft); }
+
+    .bento {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 22px;
+    }
+    .skill-box {
+      border-radius: 32px;
+      padding: 32px;
+      background: var(--bg);
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.25s;
+    }
+    .skill-box:hover { transform: translateY(-4px); }
+    .skill-box.wide { grid-column: span 2; }
+    .skill-box .icon {
+      width: 52px;
+      height: 52px;
+      border-radius: 16px;
+      background: var(--panel);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 20px;
+    }
+    .skill-box .icon svg { width: 26px; height: 26px; stroke: var(--ink); fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+    .skill-box h3 { font-size: 23px; margin-bottom: 8px; }
+    .skill-box > p { font-size: 15.5px; color: #3d3d3d; margin-bottom: 18px; }
+    .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 20px; }
+    .chip {
+      background: #fff;
+      border-radius: 10px;
+      padding: 6px 12px;
+      font-size: 14px;
+      font-weight: 500;
+    }
+    .used {
+      margin-top: auto;
+      padding-top: 16px;
+      border-top: 1.5px dashed rgba(0, 0, 0, 0.12);
+      font-size: 14px;
+      color: var(--soft);
+    }
+    .used b { color: var(--ink); font-weight: 600; }
+    .used a { color: var(--ink); font-weight: 600; text-decoration: none; border-bottom: 1.5px solid var(--red); }
+
+    /* Scrolling tool strip */
+    .marquee {
+      overflow: hidden;
+      margin-top: 40px;
+      padding: 18px 0;
+      border-top: 2px solid #eee;
+      border-bottom: 2px solid #eee;
+      -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+              mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+    }
+    .marquee-track {
+      display: flex;
+      gap: 46px;
+      width: max-content;
+      animation: slide 38s linear infinite;
+    }
+    .marquee:hover .marquee-track { animation-play-state: paused; }
+    .marquee-track span {
+      font-family: var(--head);
+      font-weight: 700;
+      font-size: 22px;
+      color: #b5b5b5;
+      white-space: nowrap;
+    }
+    .marquee-track span.hot { color: var(--ink); }
+    @keyframes slide {
+      from { transform: translateX(0); }
+      to   { transform: translateX(-50%); }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .marquee-track { animation: none; }
     }
 
-    /* ═══════════════════════════════════════
-       RESPONSIVE BREAKPOINTS
-    ═══════════════════════════════════════ */
+    /* ---------- Contact ---------- */
+    .contact {
+      max-width: 1180px;
+      margin: 20px auto 30px;
+      padding: 0 16px;
+      scroll-margin-top: 100px;
+    }
+    .contact-inner {
+      background: var(--red);
+      color: #fff;
+      border-radius: 56px;
+      padding: 80px 64px;
+      text-align: center;
+    }
+    .contact h2 { font-size: clamp(32px, 4.6vw, 56px); margin-bottom: 16px; }
+    .contact p { font-size: 19px; opacity: 0.9; margin-bottom: 34px; }
+    .contact .btns { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; }
+    .btn-white { background: #fff; color: var(--red); }
+    .btn-white:hover { background: #ffe9e7; }
+    .btn-white-line { border: 2px solid #fff; color: #fff; padding: 10px 22px; }
+    .btn-white-line:hover { background: rgba(255,255,255,0.15); }
 
-    /* ── Large tablets / small laptops (≤ 1200px) ── */
-    @media (max-width: 1200px) {
-      .skills-grid { grid-template-columns: repeat(5, 1fr); }
-      .navbar { padding: 18px 40px; }
-      section { padding: 80px 40px; }
-      .hero { padding: 120px 40px 80px; }
-      .divider { margin: 0 40px; }
-      footer { padding: 40px 40px; }
+    footer {
+      text-align: center;
+      color: #888;
+      font-size: 14px;
+      padding: 10px 20px 40px;
     }
 
-    /* ── Tablets (≤ 1024px) ── */
-    @media (max-width: 1024px) {
-      .cards-grid { grid-template-columns: repeat(2, 1fr) !important; }
-      .skills-grid { grid-template-columns: repeat(4, 1fr); }
-      .about-grid {
-        grid-template-columns: 1fr 280px;
-        gap: 48px;
-      }
-    }
-
-    /* ── Mobile / small tablets (≤ 768px) ── */
-    @media (max-width: 768px) {
-      /* Navbar */
-      .navbar {
-        padding: 16px 20px;
-        position: fixed;
-      }
-
-      .menu-toggle { display: flex; }
-
-      .nav-links {
-        display: none;
-        position: absolute;
-        top: 100%;
-        left: 0;
-        right: 0;
-        flex-direction: column;
-        gap: 0;
-        background: rgba(5,10,18,0.97);
-        backdrop-filter: blur(20px);
-        border-bottom: 1px solid var(--card-border);
-        padding: 8px 0;
-      }
-
-      .nav-links.open { display: flex; }
-
-      .nav-links li a {
-        display: block;
-        padding: 14px 24px;
-        font-size: 14px;
-        border-bottom: 1px solid rgba(0,200,255,0.06);
-      }
-
-      /* Sections */
-      section {
-        padding: 64px 20px;
-      }
-
-      .hero {
-        padding: 100px 20px 60px;
-        min-height: 100svh;
-      }
-
-      .hero h1 { font-size: clamp(34px, 9vw, 52px); }
-      .hero-sub { font-size: 16px; }
-
-      .divider { margin: 0 20px; }
-      footer { padding: 36px 20px; font-size: 12px; }
-
-      /* About */
-      .about-grid {
+    /* ---------- Responsive ---------- */
+    @media (max-width: 1000px) {
+      .nav-right a.link { display: none; }
+      .hero { grid-template-columns: 1fr; padding-top: 130px; gap: 40px; }
+      .hero-panel { max-width: 380px; }
+      .card {
         grid-template-columns: 1fr;
-        gap: 40px;
+        padding: 48px 36px;
+        border-radius: 40px;
+        gap: 30px;
       }
-
-      .profile-wrap {
-        max-width: 240px;
-        margin: 0 auto;
-        order: -1; /* photo on top on mobile */
-      }
-
-      .about-text p { font-size: 15px; }
-
-      /* Skills */
-      .skills-grid { grid-template-columns: repeat(3, 1fr); gap: 12px; }
-      .skill-card { padding: 18px 10px; }
-      .skill-card img { width: 36px; height: 36px; }
-      .skill-card h4 { font-size: 11px; }
-
-      /* Cards */
-      .cards-grid { grid-template-columns: 1fr !important; gap: 16px; }
-
-      .card-img, .card-img-placeholder { height: 180px; }
-
-      .section-title { margin-bottom: 36px; }
-
-      /* Buttons */
-      .hero-buttons { gap: 12px; }
-      .btn { padding: 12px 22px; font-size: 13px; }
+      .panel { min-height: 240px; border-radius: 28px; padding: 22px; }
+      .timeline { grid-template-columns: 1fr 1fr; }
+      .bento { grid-template-columns: 1fr 1fr; }
+      .stats { grid-template-columns: 1fr 1fr; }
     }
 
-    /* ── Small phones (≤ 400px) ── */
-    @media (max-width: 400px) {
-      .skills-grid { grid-template-columns: repeat(2, 1fr); }
-      .hero h1 { font-size: clamp(30px, 10vw, 44px); }
-      .hero-sub { font-size: 15px; }
+    @media (max-width: 600px) {
+      body { font-size: 16px; }
+      .navbar { padding: 10px 12px 10px 18px; border-radius: 14px; }
+      .btn { padding: 10px 18px; font-size: 14px; }
+      .card {
+        top: calc(84px + var(--i) * 12px);
+        min-height: auto;
+        padding: 34px 24px;
+        border-radius: 30px;
+      }
+      .card p { font-size: 16px; }
+      .panel { min-height: 200px; }
+      .timeline, .bento { grid-template-columns: 1fr; }
+      .skill-box.wide { grid-column: auto; }
+      .stat b { font-size: 34px; }
+      .marquee-track span { font-size: 18px; }
+      .contact-inner { padding: 56px 26px; border-radius: 36px; }
     }
   </style>
 </head>
 <body>
 
-  <!-- Background orbs -->
-  <div class="orb orb-1"></div>
-  <div class="orb orb-2"></div>
-  <div class="orb orb-3"></div>
-
   <!-- Navbar -->
   <header class="navbar">
-    <div class="logo-text">HK.</div>
-    <button class="menu-toggle" aria-label="Toggle menu" onclick="toggleMenu()">
-      <span></span><span></span><span></span>
-    </button>
-    <nav>
-      <ul class="nav-links" id="navLinks">
-        <li><a href="#about" onclick="closeMenu()">About</a></li>
-        <li><a href="#skills" onclick="closeMenu()">Skills</a></li>
-        <li><a href="#education" onclick="closeMenu()">Education</a></li>
-        <li><a href="#experience" onclick="closeMenu()">Experience</a></li>
-        <li><a href="#projects" onclick="closeMenu()">Projects</a></li>
-      </ul>
-    </nav>
+    <a href="#" class="logo">harish.<small>ROBOTICS</small></a>
+    <div class="nav-right">
+      <a class="link" href="#work">Projects</a>
+      <a class="link" href="#experience">Experience</a>
+      <a class="link" href="#skills">Skills</a>
+      <a class="link" href="#contact">Contact</a>
+      <a class="btn btn-red" href="Harish Kumar Kaliyappan resume.pdf" target="_blank">Resume</a>
+    </div>
   </header>
 
   <!-- Hero -->
   <section class="hero">
-    <div class="hero-inner">
-      <div class="hero-tag">Available for opportunities</div>
-      <h1>
-        <div class="line1">Hello, I'm</div>
-        <div class="line2">Harish Kumar<br>Kaliyappan</div>
-      </h1>
-      <p class="hero-sub">
-        <span>Founding ML Engineer at ParetoLabs</span> · building full-stack ML systems for real-time robotics. Published researcher &amp; patent holder in autonomous robotic systems.
+    <div>
+      <div class="hello">Hi, I'm Harish Kumar Kaliyappan</div>
+      <h1>I Build Robots That See, Plan And Move</h1>
+      <p class="sub">
+        Robotics &amp; ML software engineer in Chicago. MS in Autonomous Systems and Robotics from Illinois Tech.
+        Looking for robotics roles and happy to relocate.
       </p>
-      <div class="hero-buttons">
-        <a href="https://www.linkedin.com/in/harish-kumar-kaliyappan/" class="btn btn-primary" target="_blank">LinkedIn</a>
-        <a href="Harish Kumar Kaliyappan resume.pdf" class="btn btn-secondary">Get Resume</a>
+      <div class="btns">
+        <a class="btn btn-red" href="#work">See My Work</a>
+        <a class="btn btn-line" href="https://www.linkedin.com/in/harish-kumar-kaliyappan/" target="_blank">LinkedIn</a>
+        <a class="btn btn-line" href="https://github.com/harishkumar77" target="_blank">GitHub</a>
+        <a class="btn btn-line" href="https://www.youtube.com/@harishkumar-r3l4l" target="_blank">▶ Demo Videos</a>
       </div>
+    </div>
+    <div class="hero-panel">
+      <img src="WhatsApp Image 2026-02-24 at 11.07.41 PM.jpeg" alt="Harish Kumar Kaliyappan">
     </div>
   </section>
 
-  <hr class="divider">
+  <!-- Projects as stacked cards -->
+  <div class="stack-title" id="work">
+    <h2>Things I've Built</h2>
+    <p>Keep scrolling, each project stacks on the last one.</p>
+  </div>
 
-  <!-- About -->
-  <section id="about">
-    <div class="section-label">Who I am</div>
-    <div class="section-title">About Me</div>
-    <div class="about-grid reveal">
-      <div class="about-text">
+  <div class="stack">
+
+    <article class="card purple" style="--i:0">
+      <div>
+        <span class="tag">Published · Patent pending</span>
+        <h3>Robot Scrub Nurse For Cataract Surgery</h3>
         <p>
-          I'm a <span>Founding Machine Learning Engineer at ParetoLabs</span>, building full-stack ML systems for real-time robotics from the ground up. Experienced in neural inference, ROS2, sensor fusion, computer vision, and multimodal human-robot interaction.
+          A 5-DOF collaborative robot that recognizes the surgical phase and tools in real time and places
+          them on the tray, with voice commands for the surgeon. Published in the Journal of Robotic Surgery.
         </p>
-        <br>
+        <div class="links">
+          <a class="btn btn-red" href="https://link.springer.com/article/10.1007/s11701-024-02089-0" target="_blank">Read Paper</a>
+          <a class="btn btn-line" href="https://pubmed.ncbi.nlm.nih.gov/39261441/" target="_blank">PubMed</a>
+        </div>
+      </div>
+      <div class="panel">
+        <!-- Paste the YouTube video ID for the scrub nurse robot demo between the quotes, e.g. data-yt="aBc123XyZ_0" -->
+        <a class="thumb" data-yt="">
+        <img src="WhatsApp Image 2024-12-14 at 10.28.01_ffd49d6f.jpg" alt="Scrub nurse robot" onerror="this.outerHTML='<div class=ph>CRASCS</div>'">
+          <span class="play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span>
+          <span class="watch">Watch demo ↗</span>
+        </a>
+      </div>
+    </article>
+
+    <article class="card peach" style="--i:1">
+      <div>
+        <span class="tag">Research · RL · In progress</span>
+        <h3>Horse Gait Imitation On A Quadruped Robot</h3>
         <p>
-          I design and deploy end-to-end deep learning pipelines using <span>PyTorch, TensorFlow, and physics-based simulators</span> (Gazebo, PyBullet, Isaac Sim). Currently pursuing a Master's in Autonomous Systems and Robotics at <span>Illinois Institute of Technology, Chicago</span>. Published researcher and <span>patent holder</span> in autonomous robotic systems.
+          I pull a horse's joint angles out of video with DeepLabCut and use them to drive a Unitree A1 in
+          PyBullet. Now training an RL policy so the robot walks on its own under physics. Research with
+          Prof. Ankit Srivastava at Illinois Tech.
+        </p>
+        <div class="links">
+          <a class="btn btn-red" href="https://github.com/harishkumar77/Horse-Gait-Imitation-on-a-Quadruped-Robot" target="_blank">View Code</a>
+        </div>
+      </div>
+      <div class="panel">
+        <!-- Paste the YouTube video ID for the horse gait imitation demo between the quotes, e.g. data-yt="aBc123XyZ_0" -->
+        <a class="thumb" data-yt="Nj1DiJh-Rj4">
+        <!-- Add a screenshot: horse video next to the PyBullet robot -->
+        <img src="horse-gait.jpg" alt="Horse gait imitation" onerror="this.outerHTML='<div class=ph>Horse → Robot</div>'">
+          <span class="play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span>
+          <span class="watch">Watch demo ↗</span>
+        </a>
+      </div>
+    </article>
+
+    <article class="card blue" style="--i:2">
+      <div>
+        <span class="tag">Master's project · Medical robotics</span>
+        <h3>KneeSight</h3>
+        <p>
+          ResNet18 classifies knee MRI slices as healthy, partial tear or full rupture, and Grad-CAM shows where
+          the tear is. The surgeon confirms each move by voice (Vosk, offline), and ROS2 drives a Franka Panda
+          arm in Isaac Sim.
         </p>
       </div>
-      <div class="profile-wrap">
-        <img src="WhatsApp Image 2026-02-24 at 11.07.41 PM.jpeg" alt="Harish Kumar">
+      <div class="panel">
+        <!-- Paste the YouTube video ID for the KneeSight demo between the quotes, e.g. data-yt="aBc123XyZ_0" -->
+        <a class="thumb" data-yt="">
+        <!-- Add a Grad-CAM output or Isaac Sim screenshot -->
+        <img src="kneesight.jpg" alt="KneeSight" onerror="this.outerHTML='<div class=ph>KneeSight</div>'">
+          <span class="play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span>
+          <span class="watch">Watch demo ↗</span>
+        </a>
+      </div>
+    </article>
+
+    <article class="card green" style="--i:3">
+      <div>
+        <span class="tag">Industrial automation · OpenPLC · Isaac Sim</span>
+        <h3>Industrial Robot Cell With PLC Control</h3>
+        <p>
+          A simulated factory cell. OpenPLC logic runs a conveyor in Isaac Sim, and a Franka arm picks parts off it,
+          all connected through a ROS2 bridge. Next I'm adding an operator screen (HMI) and a wiring diagram.
+        </p>
+        <div class="links">
+          <a class="btn btn-red" href="https://github.com/harishkumar77/plc-robot-cell" target="_blank">View Code</a>
+        </div>
+      </div>
+      <div class="panel">
+        <a class="thumb" data-yt="OSKBTOrwBp8">
+        <div class="ph">PLC Cell</div>
+          <span class="play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span>
+          <span class="watch">Watch demo ↗</span>
+        </a>
+      </div>
+    </article>
+
+    <article class="card pink" style="--i:4">
+      <div>
+        <span class="tag">Rust · ROS2 · Ongoing</span>
+        <h3>Hybrid Aerial–Ground Robot</h3>
+        <p>
+          Autonomy stack for a robot that can both drive and fly. The safety supervisor and planner are up
+          first, and the rest of the ROS2 workspace is coming as I build it. Open to collaborators.
+        </p>
+        <div class="links">
+          <a class="btn btn-red" href="https://github.com/harishkumar77/hybrid-aerial-ground-robot" target="_blank">View Code</a>
+        </div>
+      </div>
+      <div class="panel">
+        <!-- Paste the YouTube video ID for the hybrid robot demo between the quotes, e.g. data-yt="aBc123XyZ_0" -->
+        <a class="thumb" data-yt="">
+        <!-- Add a photo or sim screenshot of the hybrid robot -->
+        <img src="hybrid-robot.jpg" alt="Hybrid aerial-ground robot" onerror="this.outerHTML='<div class=ph>Drive + Fly</div>'">
+          <span class="play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span>
+          <span class="watch">Watch demo ↗</span>
+        </a>
+      </div>
+    </article>
+
+    <article class="card yellow" style="--i:5">
+      <div>
+        <span class="tag">YOLOv5 · PyBullet</span>
+        <h3>Troop Identifying Robot With Targeting Arm</h3>
+        <p>YOLOv5 detects people in real time and a simulated Baxter arm in PyBullet aims at them.</p>
+        <div class="links">
+          <a class="btn btn-red" href="https://github.com/harishkumar77/Autonomous-Troop-Identifying-Robot-with-Simulated-Targeting-Arm" target="_blank">View Code</a>
+        </div>
+      </div>
+      <div class="panel">
+        <!-- Paste the YouTube video ID for the troop identifying robot demo between the quotes, e.g. data-yt="aBc123XyZ_0" -->
+        <a class="thumb" data-yt="">
+        <img src="Untitled design.png" alt="Troop identifying robot" onerror="this.outerHTML='<div class=ph>Detect + Aim</div>'">
+          <span class="play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span>
+          <span class="watch">Watch demo ↗</span>
+        </a>
+      </div>
+    </article>
+
+    <article class="card blue" style="--i:6">
+      <div>
+        <span class="tag">Hardware · Embedded</span>
+        <h3>Mecanum Wheel Robot</h3>
+        <p>Mecanum rover with a 3-DOF arm and ultrasonic sensor, built for a space mission demo. Controlled from a phone over Bluetooth.</p>
+      </div>
+      <div class="panel">
+        <!-- Paste the YouTube video ID for the mecanum robot demo between the quotes, e.g. data-yt="aBc123XyZ_0" -->
+        <a class="thumb" data-yt="">
+        <img src="WhatsApp Image 2024-12-15 at 11.55.04_7b590480.jpg" alt="Mecanum wheel robot" onerror="this.outerHTML='<div class=ph>Mecanum</div>'">
+          <span class="play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span>
+          <span class="watch">Watch demo ↗</span>
+        </a>
+      </div>
+    </article>
+
+    <article class="card peach" style="--i:7">
+      <div>
+        <span class="tag">Sensors · Deep learning · IRMAS 2023</span>
+        <h3>Soil Moisture Prediction For Construction</h3>
+        <p>Sensors read the soil on site and a model predicts how long until it reaches the right moisture for a strong foundation.</p>
+        <div class="links">
+          <a class="btn btn-red" href="1684394258547.jpg" target="_blank">Certificate</a>
+        </div>
+      </div>
+      <div class="panel">
+        <!-- Paste the YouTube video ID for the soil moisture project demo between the quotes, e.g. data-yt="aBc123XyZ_0" -->
+        <a class="thumb" data-yt="">
+        <img src="WhatsApp Image 2024-12-14 at 10.45.52_e5e6fdbd.jpg" alt="Soil moisture prediction" onerror="this.outerHTML='<div class=ph>Soil</div>'">
+          <span class="play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span>
+          <span class="watch">Watch demo ↗</span>
+        </a>
+      </div>
+    </article>
+
+  </div>
+
+  <!-- Experience + Education -->
+  <section class="section" id="experience">
+    <h2>Where I've Worked</h2>
+    <div class="timeline">
+      <div class="t-card green">
+        <div class="when">2026 — Now</div>
+        <h3>Independent Robotics Engineer</h3>
+        <div class="org">Self-directed</div>
+        <p>Rust + ROS2 autonomy stack for a hybrid ground/aerial robot, plus quadruped gait research.</p>
+      </div>
+      <div class="t-card purple">
+        <!-- TODO: put your real end month here -->
+        <div class="when">Mar — [Month] 2026</div>
+        <h3>Robotics &amp; ML Engineer, Founding Team</h3>
+        <div class="org">ParetoLabs (Deepsyche) · Remote</div>
+        <p>Low-latency neural inference, ROS2 integration, and action detection models with SAM and VideoMAE. <a href="https://cortif.ai" target="_blank">Website</a></p>
+      </div>
+      <div class="t-card blue">
+        <div class="when">May — Jun 2023</div>
+        <h3>AI Analyst Intern</h3>
+        <div class="org">IBM</div>
+        <p>Hands-on training with IBM's AI tools. <a href="https://courses.ibmcep.cognitiveclass.ai/certificates/a1e10911f81747918627e20daa81c860" target="_blank">Certificate</a></p>
+      </div>
+    </div>
+
+    <h2 style="margin-top:60px">Education</h2>
+    <div class="timeline">
+      <div class="t-card peach">
+        <div class="when">2024 — 2026</div>
+        <h3>MS, Autonomous Systems and Robotics</h3>
+        <div class="org">Illinois Institute of Technology</div>
+        <p>Control systems, path planning, motion control, deep learning and simulation.</p>
+      </div>
+      <div class="t-card pink">
+        <div class="when">2020 — 2024</div>
+        <h3>B.Tech, CSE (AI and Robotics)</h3>
+        <div class="org">Vellore Institute of Technology</div>
+        <p>Machine learning, computer vision and robotics.</p>
       </div>
     </div>
   </section>
-
-  <hr class="divider">
 
   <!-- Skills -->
-  <section id="skills">
-    <div class="section-label">What I use</div>
-    <div class="section-title">Skills</div>
-    <div class="skills-grid reveal">
-      <div class="skill-card">
-        <img src="C_Programming_Language.svg.png" alt="C">
-        <h4>C</h4>
-      </div>
-      <div class="skill-card">
-        <img src="ISO_C++_Logo.svg.png" alt="C++">
-        <h4>C++</h4>
-      </div>
-      <div class="skill-card">
-        <img src="Python-logo-notext.svg.png" alt="Python">
-        <h4>Python</h4>
-      </div>
-      <div class="skill-card">
-        <img src="R_logo.svg.png" alt="R">
-        <h4>R</h4>
-      </div>
-      <div class="skill-card">
-        <img src="Matlab_Logo.png" alt="Matlab">
-        <h4>Matlab</h4>
-      </div>
-      <div class="skill-card">
-        <img src="CSS3_logo_and_wordmark.svg.png" alt="CSS">
-        <h4>CSS</h4>
-      </div>
-      <div class="skill-card">
-        <img src="HTML5_logo_and_wordmark.svg.png" alt="HTML">
-        <h4>HTML</h4>
-      </div>
+  <section class="section" id="skills">
+    <h2>What I Bring To A Robot</h2>
+
+    <div class="stats">
+      <div class="stat"><b>1</b><span>Journal paper (Springer)</span></div>
+      <div class="stat"><b>1</b><span>Patent pending</span></div>
+      <div class="stat"><b>8+</b><span>Robots built or simulated</span></div>
+      <div class="stat"><b>3</b><span>Simulators used: Isaac Sim, Gazebo, PyBullet</span></div>
     </div>
-  </section>
 
-  <hr class="divider">
+    <div class="bento">
 
-  <!-- Education -->
-  <section id="education">
-    <div class="section-label">Academic journey</div>
-    <div class="section-title">Education</div>
-    <div class="cards-grid reveal">
-
-      <div class="card">
-        <img class="card-img" src="IMAG0037_changed.jpg" alt="Sri Vidya Mandir">
-        <div class="card-body">
-          <div class="card-date">2006 – 2020</div>
-          <div class="card-title">Sri Vidya Mandir Senior Secondary School, Salem, India</div>
-          <p class="card-desc">
-            Completed high school achieving 81.3% in 10th grade and 83.1% in 12th grade. Participated in science fairs and activities that built problem-solving and teamwork skills.
-          </p>
+      <div class="skill-box wide green">
+        <div class="icon"><svg viewBox="0 0 24 24"><path d="M3 12h4l3-8 4 16 3-8h4"/></svg></div>
+        <h3>Autonomy &amp; Planning</h3>
+        <p>Getting a robot from sensor data to safe motion: localization, mapping, planning and control.</p>
+        <div class="chips">
+          <span class="chip">ROS / ROS2</span><span class="chip">Rust</span><span class="chip">SLAM</span>
+          <span class="chip">Sensor fusion</span><span class="chip">Motion planning</span><span class="chip">Control systems</span>
         </div>
+        <div class="used"><b>Used in:</b> <a href="#work">Hybrid aerial–ground robot</a> · ParetoLabs</div>
       </div>
 
-      <div class="card">
-        <img class="card-img" src="1f38427b3ba871580c5facf239c0a3fd.jpg" alt="VIT Chennai">
-        <div class="card-body">
-          <div class="card-date">2020 – 2024</div>
-          <div class="card-title">Vellore Institute of Technology, Chennai, India</div>
-          <p class="card-desc">
-            B.Tech in Computer Science & Engineering (AI & Robotics), GPA 7.65. Coursework in Machine Learning, Computer Vision, and Robotics, alongside research and project work.
-          </p>
+      <div class="skill-box peach">
+        <div class="icon"><svg viewBox="0 0 24 24"><path d="M4 18c3-6 5-6 8 0s5 6 8 0"/><circle cx="12" cy="6" r="2"/></svg></div>
+        <h3>Robot Learning</h3>
+        <p>Teaching robots skills from video and reward instead of hand-coding them.</p>
+        <div class="chips">
+          <span class="chip">Reinforcement learning</span><span class="chip">Motion imitation</span><span class="chip">DeepLabCut</span>
         </div>
+        <div class="used"><b>Used in:</b> <a href="#work">Horse gait imitation</a></div>
       </div>
 
-      <div class="card">
-        <img class="card-img" src="download.jpg" alt="Illinois Tech">
-        <div class="card-body">
-          <div class="card-date">2024 – Present</div>
-          <div class="card-title">Illinois Institute of Technology, Chicago, USA</div>
-          <p class="card-desc">
-            Master's in Autonomous Systems and Robotics. Focused on Modern Control Systems, path planning, motion control, simulation, and real-time robotics modeling.
-          </p>
+      <div class="skill-box blue">
+        <div class="icon"><svg viewBox="0 0 24 24"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></div>
+        <h3>Perception &amp; ML</h3>
+        <p>Vision models that run in real time and tell the robot what it's looking at.</p>
+        <div class="chips">
+          <span class="chip">PyTorch</span><span class="chip">TensorFlow</span><span class="chip">YOLO</span>
+          <span class="chip">SAM</span><span class="chip">VideoMAE</span><span class="chip">Grad-CAM</span>
         </div>
+        <div class="used"><b>Used in:</b> <a href="#work">KneeSight</a> · <a href="#work">Scrub nurse robot</a> · ParetoLabs</div>
       </div>
 
-    </div>
-  </section>
-
-  <hr class="divider">
-
-  <!-- Experience -->
-  <section id="experience">
-    <div class="section-label">Where I've worked</div>
-    <div class="section-title">Experience</div>
-    <div class="cards-grid reveal">
-
-      <div class="card">
-        <img class="card-img" src="CXO-IBM.jpeg" alt="IBM">
-        <div class="card-body">
-          <div class="card-date">May 2023 – June 2023</div>
-          <div class="card-title">Artificial Intelligence Analyst Intern — IBM</div>
-          <p class="card-desc">
-            Gained comprehensive knowledge in AI and its applications across a broad range of topics with hands-on practical tool usage, working alongside IBM's enterprise AI teams.
-          </p>
-          <div class="card-buttons">
-            <a href="https://courses.ibmcep.cognitiveclass.ai/certificates/a1e10911f81747918627e20daa81c860" class="btn btn-primary" target="_blank">Certificate</a>
-          </div>
+      <div class="skill-box wide purple">
+        <div class="icon"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg></div>
+        <h3>Simulation &amp; Sim-to-Real</h3>
+        <p>I test everything in simulation first: robot arms, quadrupeds and mobile robots, before it touches hardware.</p>
+        <div class="chips">
+          <span class="chip">NVIDIA Isaac Sim</span><span class="chip">Gazebo</span><span class="chip">PyBullet</span>
+          <span class="chip">Franka Panda</span><span class="chip">Unitree A1</span><span class="chip">Baxter</span>
         </div>
+        <div class="used"><b>Used in:</b> <a href="#work">KneeSight</a> · <a href="#work">Horse gait imitation</a> · <a href="#work">Troop identifying robot</a></div>
       </div>
 
-      <!-- ✅ FIXED: ParetoLabs card — proper card-img-placeholder wrapping the SVG -->
-      <div class="card">
-        <div class="card-img-placeholder">
-          <svg width="120" height="120" viewBox="0 0 140 140" xmlns="http://www.w3.org/2000/svg">
-            <circle cx="70" cy="70" r="60" fill="none" stroke="#00c8ff" stroke-width="2" opacity="0.5"/>
-            <polygon points="70,30 104,50 104,90 70,110 36,90 36,50" fill="none" stroke="#00c8ff" stroke-width="2"/>
-            <circle cx="70" cy="70" r="10" fill="#00c8ff" opacity="0.9"/>
-            <line x1="70" y1="60" x2="70" y2="30" stroke="#00c8ff" stroke-width="1.5" opacity="0.6"/>
-            <line x1="79" y1="65" x2="104" y2="50" stroke="#00c8ff" stroke-width="1.5" opacity="0.6"/>
-            <line x1="79" y1="75" x2="104" y2="90" stroke="#00c8ff" stroke-width="1.5" opacity="0.6"/>
-            <line x1="70" y1="80" x2="70" y2="110" stroke="#00c8ff" stroke-width="1.5" opacity="0.6"/>
-            <line x1="61" y1="75" x2="36" y2="90" stroke="#00c8ff" stroke-width="1.5" opacity="0.6"/>
-            <line x1="61" y1="65" x2="36" y2="50" stroke="#00c8ff" stroke-width="1.5" opacity="0.6"/>
-            <circle cx="70" cy="30" r="4" fill="#00c8ff"/>
-            <circle cx="104" cy="50" r="4" fill="#00c8ff"/>
-            <circle cx="104" cy="90" r="4" fill="#00c8ff"/>
-            <circle cx="70" cy="110" r="4" fill="#00c8ff"/>
-            <circle cx="36" cy="90" r="4" fill="#00c8ff"/>
-            <circle cx="36" cy="50" r="4" fill="#00c8ff"/>
-            <text x="70" y="133" text-anchor="middle" fill="#00c8ff" font-size="9" font-family="Syne, sans-serif" font-weight="700" letter-spacing="3">CORTIF</text>
-          </svg>
+      <div class="skill-box pink">
+        <div class="icon"><svg viewBox="0 0 24 24"><path d="M12 2a3 3 0 0 0-3 3v6a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3z"/><path d="M19 11a7 7 0 0 1-14 0M12 18v4"/></svg></div>
+        <h3>Human–Robot Interaction</h3>
+        <p>Robots that take voice commands and work next to people safely.</p>
+        <div class="chips">
+          <span class="chip">Voice commands</span><span class="chip">Vosk</span><span class="chip">Cobots</span>
         </div>
-        <div class="card-body">
-          <div class="card-date">March 2026 – Present</div>
-          <div class="card-title">ML Engineer — ParetoLabs (Deepsyche) · Cortif Technologies</div>
-          <p class="card-desc">
-            Building Physical AI architecture at the intersection of AI inference, robotics control, and real-time systems. Key work: low-latency neural inference pipelines, ROS2 integration with sensor fusion, hardware abstraction layers, and voice &amp; multimodal command interpretation for physical systems.
-          </p>
-          <div class="card-buttons">
-            <a href="https://cortif.ai" class="btn btn-primary" target="_blank">Company Website</a>
-          </div>
+        <div class="used"><b>Used in:</b> <a href="#work">Scrub nurse robot</a> · <a href="#work">KneeSight</a></div>
+      </div>
+
+      <div class="skill-box yellow">
+        <div class="icon"><svg viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="2"/><path d="M9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4"/></svg></div>
+        <h3>Hardware &amp; Automation</h3>
+        <p>Real robot hardware, plus PLC-driven industrial cells.</p>
+        <div class="chips">
+          <span class="chip">Microcontrollers</span><span class="chip">Sensors</span><span class="chip">Bluetooth control</span><span class="chip">PLC (OpenPLC)</span>
+        </div>
+        <div class="used"><b>Used in:</b> <a href="#work">Mecanum robot</a> · <a href="#work">Scrub nurse robot</a> · <a href="#work">PLC robot cell</a></div>
+      </div>
+
+      <div class="skill-box green">
+        <div class="icon"><svg viewBox="0 0 24 24"><path d="M8 6l-6 6 6 6M16 6l6 6-6 6"/></svg></div>
+        <h3>Languages</h3>
+        <p>Python day to day, C++ for speed, Rust for safety.</p>
+        <div class="chips">
+          <span class="chip">Python</span><span class="chip">C++</span><span class="chip">Rust</span>
+          <span class="chip">C</span><span class="chip">MATLAB</span>
         </div>
       </div>
 
     </div>
-  </section>
 
-  <hr class="divider">
-
-  <!-- Projects -->
-  <section id="projects">
-    <div class="section-label">What I've built</div>
-    <div class="section-title">Projects</div>
-    <div class="cards-grid reveal">
-
-      <div class="card">
-        <img class="card-img" src="WhatsApp Image 2024-12-14 at 10.28.01_ffd49d6f.jpg" alt="CRASCS">
-        <div class="card-body">
-          <div class="card-date">Published — Springer / NIH</div>
-          <div class="card-title">Collaborative Robot as Scrub Nurse for Cataract Surgery (CRASCS)</div>
-          <p class="card-desc">
-            Customized 5-DOF collaborative robot that identifies surgical phases and tools in real time, placing them appropriately on the surgical tray. Integrated voice command model for surgeon assistance. Published in Journal of Robotic Surgery, Springer Link.
-          </p>
-          <div class="card-buttons">
-            <a href="https://link.springer.com/article/10.1007/s11701-024-02089-0" class="btn btn-primary" target="_blank">Journal</a>
-            <a href="https://pubmed.ncbi.nlm.nih.gov/39261441/" class="btn btn-secondary" target="_blank">NIH Page</a>
-          </div>
-        </div>
+    <div class="marquee" aria-hidden="true">
+      <div class="marquee-track">
+        <span class="hot">ROS2</span><span>Rust</span><span class="hot">PyTorch</span><span>Isaac Sim</span><span class="hot">Python</span><span>SLAM</span><span class="hot">C++</span><span>Gazebo</span><span class="hot">Reinforcement Learning</span><span>YOLO</span><span class="hot">Sensor Fusion</span><span>PyBullet</span><span class="hot">Motion Planning</span><span>DeepLabCut</span>
+        <span class="hot">ROS2</span><span>Rust</span><span class="hot">PyTorch</span><span>Isaac Sim</span><span class="hot">Python</span><span>SLAM</span><span class="hot">C++</span><span>Gazebo</span><span class="hot">Reinforcement Learning</span><span>YOLO</span><span class="hot">Sensor Fusion</span><span>PyBullet</span><span class="hot">Motion Planning</span><span>DeepLabCut</span>
       </div>
-
-      <div class="card">
-        <img class="card-img" src="WhatsApp Image 2024-12-14 at 10.45.52_e5e6fdbd.jpg" alt="Soil Moisture">
-        <div class="card-body">
-          <div class="card-date">Presented — IRMAS 2023</div>
-          <div class="card-title">Real-Time Soil Moisture Prediction for Building Construction</div>
-          <p class="card-desc">
-            Multiple sensors assess soil conditions at construction sites. A deep learning model predicts the time required for soil to attain desired moisture levels, enabling stronger foundations. Presented at IRMAS 2023.
-          </p>
-          <div class="card-buttons">
-            <a href="1684394258547.jpg" class="btn btn-primary" target="_blank">Certificate</a>
-          </div>
-        </div>
-      </div>
-
-      <div class="card">
-        <img class="card-img" src="Untitled design.png" alt="Troop Robot">
-        <div class="card-body">
-          <div class="card-date">Robotics · Computer Vision</div>
-          <div class="card-title">Autonomous Troop Identifying Robot with Simulated Targeting Arm</div>
-          <p class="card-desc">
-            Combines YOLOv5 real-time person detection with a simulated Baxter robot in PyBullet to automate detection and targeting in a simulated military environment.
-          </p>
-          <div class="card-buttons">
-            <a href="https://github.com/harishkumar77/Autonomous-Troop-Identifying-Robot-with-Simulated-Targeting-Arm" class="btn btn-primary" target="_blank">GitHub</a>
-          </div>
-        </div>
-      </div>
-
-      <div class="card">
-        <img class="card-img" src="WhatsApp Image 2024-12-15 at 11.55.04_7b590480.jpg" alt="Mecanum Robot">
-        <div class="card-body">
-          <div class="card-date">Hardware · Embedded Systems</div>
-          <div class="card-title">Mecanum Wheel Robot</div>
-          <p class="card-desc">
-            Mecanum wheel rover with a 3-DOF robotic arm and ultrasonic sensor, designed for space mission simulation. Controlled via mobile application and Bluetooth module.
-          </p>
-        </div>
-      </div>
-
-      <div class="card">
-        <img class="card-img" src="65b1cbbe89a08d46e7f4ab73_ai-answer-generator.jpg" alt="Voice Assistant">
-        <div class="card-body">
-          <div class="card-date">AI · NLP</div>
-          <div class="card-title">Artificial Intelligence-Based Voice Assistant</div>
-          <p class="card-desc">
-            Developed a voice assistant capable of accurately understanding and executing user commands using NLP and speech recognition pipelines.
-          </p>
-          <div class="card-buttons">
-            <a href="AI BASED VOICE ASSISTANT REVIEW 1.pdf" class="btn btn-primary" target="_blank">Learn More</a>
-          </div>
-        </div>
-      </div>
-
-      <div class="card">
-        <img class="card-img" src="Picture1.jpg" alt="Carbon Footprint DB">
-        <div class="card-body">
-          <div class="card-date">Database · Sustainability</div>
-          <div class="card-title">Carbon Footprint of the Food Supply Chain Database</div>
-          <p class="card-desc">
-            Database storing food items alongside greenhouse emission levels. A colour-coded warning indicator helps users visualize relative emissions and optimize their diet accordingly.
-          </p>
-          <div class="card-buttons">
-            <a href="DBMS_J-Component_Review-3.pdf" class="btn btn-primary" target="_blank">Learn More</a>
-          </div>
-        </div>
-      </div>
-
     </div>
   </section>
 
-  <!-- Footer -->
-  <footer>
-    <p>Designed & built by <span>Harish Kumar Kaliyappan</span> · Autonomous Robotics Engineer · Chicago, IL</p>
-  </footer>
+  <!-- Contact -->
+  <section class="contact" id="contact">
+    <div class="contact-inner">
+      <h2>Let's Build Robots Together</h2>
+      <p>I'm open to robotics roles anywhere. Happy to chat.</p>
+      <div class="btns">
+        <a class="btn btn-white" href="https://www.linkedin.com/in/harish-kumar-kaliyappan/" target="_blank">LinkedIn</a>
+        <a class="btn btn-white-line" href="https://github.com/harishkumar77" target="_blank">GitHub</a>
+        <a class="btn btn-white-line" href="https://www.youtube.com/@harishkumar-r3l4l" target="_blank">YouTube</a>
+        <a class="btn btn-white-line" href="Harish Kumar Kaliyappan resume.pdf" target="_blank">Resume</a>
+      </div>
+    </div>
+  </section>
+
+  <footer>© 2026 Harish Kumar Kaliyappan · Chicago, IL</footer>
 
   <script>
-    // Mobile menu toggle
-    function toggleMenu() {
-      const nav = document.getElementById('navLinks');
-      const toggle = document.querySelector('.menu-toggle');
-      nav.classList.toggle('open');
-      toggle.classList.toggle('open');
-    }
-
-    function closeMenu() {
-      const nav = document.getElementById('navLinks');
-      const toggle = document.querySelector('.menu-toggle');
-      nav.classList.remove('open');
-      toggle.classList.remove('open');
-    }
-
-    // Close menu on outside click
-    document.addEventListener('click', (e) => {
-      const navbar = document.querySelector('.navbar');
-      if (!navbar.contains(e.target)) closeMenu();
+    // Turn every project panel with a YouTube ID into a clickable thumbnail
+    document.querySelectorAll('.thumb').forEach(t => {
+      const id = t.dataset.yt.trim();
+      if (!id) return;                         // no video yet: keep the photo
+      const title = t.closest('.card').querySelector('h3').textContent;
+      t.href = 'https://www.youtube.com/watch?v=' + id;
+      t.target = '_blank';
+      t.rel = 'noopener';
+      t.classList.add('has-video');
+      t.setAttribute('aria-label', 'Watch demo: ' + title);
+      const old = t.querySelector('img, .ph');
+      const img = document.createElement('img');
+      img.src = 'https://i.ytimg.com/vi/' + id + '/hqdefault.jpg';
+      img.alt = 'Demo video: ' + title;
+      img.loading = 'lazy';
+      if (old) old.replaceWith(img); else t.prepend(img);
     });
 
-    // Scroll reveal
-    const reveals = document.querySelectorAll('.reveal');
-    const observer = new IntersectionObserver((entries) => {
-      entries.forEach(e => {
-        if (e.isIntersecting) {
-          e.target.classList.add('visible');
-          observer.unobserve(e.target);
-        }
-      });
-    }, { threshold: 0.1 });
-    reveals.forEach(r => observer.observe(r));
-
-    // Navbar active link highlight on scroll
-    const sections = document.querySelectorAll('section[id]');
-    const navLinks = document.querySelectorAll('.nav-links a');
+    // Hide navbar when scrolling down, show it when scrolling up
+    const navbar = document.querySelector('.navbar');
+    let lastScrollY = window.scrollY;
     window.addEventListener('scroll', () => {
-      let current = '';
-      sections.forEach(s => {
-        if (window.scrollY >= s.offsetTop - 120) current = s.getAttribute('id');
-      });
-      navLinks.forEach(a => {
-        a.style.color = a.getAttribute('href') === '#' + current ? 'var(--accent)' : '';
-      });
-    });
+      const y = window.scrollY;
+      if (Math.abs(y - lastScrollY) < 8) return;
+      if (y > lastScrollY && y > 100) navbar.classList.add('nav-hidden');
+      else navbar.classList.remove('nav-hidden');
+      lastScrollY = y;
+    }, { passive: true });
   </script>
 
 </body>
