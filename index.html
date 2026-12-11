@@ -71,6 +71,8 @@
     }
 
     .nav-right { display: flex; align-items: center; gap: 30px; }
+    .read-more, .more-wrap { display: none; }
+    .m-links { display: none; }
     .nav-right a.link {
       text-decoration: none;
       font-size: 16px;
@@ -414,8 +416,14 @@
     /* ---------- Responsive ---------- */
     @media (max-width: 1000px) {
       .nav-right a.link { display: none; }
-      .hero { grid-template-columns: 1fr; padding-top: 130px; gap: 40px; }
-      .hero-panel { max-width: 380px; }
+      .navbar { flex-wrap: wrap; row-gap: 6px; }
+      .m-links {
+        display: flex; width: 100%; gap: 22px; overflow-x: auto; padding: 8px 2px 2px;
+        border-top: 1px solid rgba(128, 128, 128, 0.18); scrollbar-width: none;
+      }
+      .m-links a { font-size: 14px; text-decoration: none; color: var(--soft); white-space: nowrap; }
+      .hero { grid-template-columns: 1fr; padding-top: 170px; gap: 36px; }
+      .hero-panel { order: -1; justify-self: start; max-width: 240px; padding: 14px; border-radius: 28px; }
       .card {
         grid-template-columns: 1fr;
         padding: 48px 36px;
@@ -428,24 +436,112 @@
       .stats { grid-template-columns: 1fr 1fr; }
     }
 
-    @media (max-width: 600px) {
+    @media (max-width: 760px) {
       body { font-size: 16px; }
-      .navbar { padding: 10px 12px 10px 18px; border-radius: 14px; }
-      .btn { padding: 10px 18px; font-size: 14px; }
-      .card {
-        top: calc(84px + var(--i) * 12px);
+
+      /* navbar: logo + toggle + resume on top, section links in a row below */
+      .navbar { padding: 10px 12px 8px 16px; border-radius: 16px; flex-wrap: wrap; row-gap: 6px; top: 10px; }
+      .nav-right { gap: 10px; }
+      .theme-toggle { width: 40px; height: 40px; }
+      .m-links {
+        display: flex;
         width: 100%;
-        min-height: auto;
-        padding: 34px 24px;
-        border-radius: 30px;
+        gap: 18px;
+        overflow-x: auto;
+        padding: 6px 2px 2px;
+        border-top: 1px solid rgba(128, 128, 128, 0.18);
+        scrollbar-width: none;
       }
-      .card p { font-size: 16px; }
-      .panel { min-height: 200px; }
-      .timeline, .bento { grid-template-columns: 1fr; }
+      .m-links::-webkit-scrollbar { display: none; }
+      .m-links a { font-size: 14px; text-decoration: none; color: var(--soft); white-space: nowrap; }
+      .btn { padding: 11px 18px; font-size: 14px; }
+
+      /* hero: small photo on top, buttons in a tidy 2x2 grid */
+      .hero { padding: 140px 0 50px; gap: 26px; }
+      .hero-panel { order: -1; justify-self: start; max-width: 170px; padding: 10px; border-radius: 24px; }
+      .hero-panel img { border-radius: 16px; }
+      .hero h1 { font-size: 34px; margin-bottom: 16px; }
+      .hero p.sub { font-size: 16px; margin-bottom: 24px; }
+      .hero .btns { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+      .hero .btns .btn { text-align: center; }
+
+      /* project cards: picture first, compact so each card fits on screen while stacked */
+      .stack-title { padding: 10px 0 18px; }
+      .stack { width: var(--wrap); padding-bottom: 20px; }
+      .card {
+        top: calc(70px + var(--i) * 8px);
+        width: 100%;
+        min-height: 0;
+        display: flex;
+        flex-direction: column;
+        gap: 18px;
+        padding: 14px 14px 24px;
+        margin-bottom: 26px;
+        border-radius: 28px;
+      }
+      .card > div:first-child { padding: 0 8px; }
+      .card .panel { order: -1; padding: 0; min-height: 0; border-radius: 20px; background: none; }
+      .card .panel img { border-radius: 20px; aspect-ratio: 16 / 9; box-shadow: none; }
+      .card .panel .ph {
+        width: 100%; aspect-ratio: 16 / 9; display: flex; align-items: center; justify-content: center;
+        background: var(--panel); border-radius: 20px; font-size: 22px;
+      }
+      .card .tag { font-size: 11.5px; padding: 4px 11px; margin-bottom: 10px; }
+      .card h3 { font-size: 23px; margin-bottom: 10px; }
+      .card p { font-size: 15px; line-height: 1.55; margin-bottom: 16px; }
+      .card .links { gap: 8px; }
+      .thumb.has-video .play { width: 56px; height: 56px; margin: -28px 0 0 -28px; }
+      .thumb.has-video .play svg { width: 26px; height: 26px; }
+      .thumb.has-video .watch { left: 10px; bottom: 10px; font-size: 12px; }
+
+      /* other sections */
+      .section { padding: 26px 0 40px; }
+      .section h2, .stack-title h2 { font-size: 30px; margin-bottom: 20px; }
+      .timeline, .bento { grid-template-columns: 1fr; gap: 14px; }
+      .t-card, .skill-box { padding: 24px; border-radius: 24px; }
       .skill-box.wide { grid-column: auto; }
-      .stat b { font-size: 34px; }
-      .marquee-track span { font-size: 18px; }
-      .contact-inner { padding: 56px 26px; border-radius: 36px; }
+      .stats { gap: 12px; }
+      .stat { padding: 18px; border-radius: 20px; }
+      .stat b { font-size: 32px; }
+      .stat span { font-size: 13.5px; }
+      .marquee { margin-top: 26px; }
+      .marquee-track span { font-size: 17px; }
+      .contact { margin-top: 0; }
+      .contact-inner { padding: 48px 22px; border-radius: 30px; }
+      .contact .btns { display: grid; grid-template-columns: 1fr 1fr; }
+
+      /* easier reading on phones */
+      .card p.desc {
+        display: -webkit-box;
+        -webkit-line-clamp: 3;
+        -webkit-box-orient: vertical;
+        overflow: hidden;
+        margin-bottom: 6px;
+      }
+      .card.open p.desc { display: block; }
+      .card.open { position: relative; top: 0; }
+      .read-more {
+        display: inline-block;
+        background: none; border: none; padding: 0; margin-bottom: 16px;
+        font: 600 14px var(--body); color: var(--red); cursor: pointer;
+      }
+      .stack:not(.show-all) .card.extra { display: none; }
+      .more-wrap { display: block; width: var(--wrap); margin: 0 auto 20px; }
+      .more-wrap.hidden { display: none; }
+      .more-btn {
+        width: 100%; padding: 14px; border-radius: 14px;
+        border: 2px dashed rgba(128, 128, 128, 0.4); background: none;
+        font: 700 15px var(--head); color: var(--ink); cursor: pointer;
+      }
+      .skill-box > p { display: none; }
+      .skill-box h3 { margin-bottom: 14px; }
+      .marquee { display: none; }
+      .t-card p { font-size: 15px; }
+    }
+
+    /* very short phones: turn off the stacking so nothing gets hidden */
+    @media (max-width: 760px) and (max-height: 640px) {
+      .card { position: relative; top: 0; }
     }
 
     /* ---------- Dark mode ---------- */
@@ -524,6 +620,12 @@
       </button>
       <a class="btn btn-red" href="Harish Kumar Kaliyappan resume.pdf" target="_blank">Resume</a>
     </div>
+    <nav class="m-links" aria-label="Sections">
+      <a href="#work">Projects</a>
+      <a href="#experience">Experience</a>
+      <a href="#skills">Skills</a>
+      <a href="#contact">Contact</a>
+    </nav>
   </header>
 
   <!-- Hero -->
@@ -559,7 +661,7 @@
       <div>
         <span class="tag">Published · Patent pending</span>
         <h3>Robot Scrub Nurse For Cataract Surgery</h3>
-        <p>
+        <p class="desc">
           A 5-DOF collaborative robot that recognizes the surgical phase and tools in real time and places
           them on the tray, with voice commands for the surgeon. Published in the Journal of Robotic Surgery.
         </p>
@@ -582,7 +684,7 @@
       <div>
         <span class="tag">Research · RL · In progress</span>
         <h3>Horse Gait Imitation On A Quadruped Robot</h3>
-        <p>
+        <p class="desc">
           I pull a horse's joint angles out of video with DeepLabCut and use them to drive a Unitree A1 in
           PyBullet. Now training an RL policy so the robot walks on its own under physics. Research with
           Prof. Ankit Srivastava at Illinois Tech.
@@ -606,7 +708,7 @@
       <div>
         <span class="tag">Master's project · Scarlet Hacks · Solo build</span>
         <h3>KneeSight</h3>
-        <p>
+        <p class="desc">
           ResNet18 classifies knee MRI slices as healthy, partial tear or full rupture, and Grad-CAM shows where
           the tear is. The surgeon confirms each move by voice (Vosk, offline), and ROS2 drives a Franka Panda
           arm in Isaac Sim. Built solo, from the model to the robot.
@@ -630,7 +732,7 @@
       <div>
         <span class="tag">Industrial automation · OpenPLC · Isaac Sim</span>
         <h3>Industrial Robot Cell With PLC Control</h3>
-        <p>
+        <p class="desc">
           A simulated factory cell. OpenPLC logic runs a conveyor in Isaac Sim, and a Franka arm picks parts off it,
           all connected through a ROS2 bridge. Next I'm adding an operator screen (HMI) and a wiring diagram.
         </p>
@@ -651,7 +753,7 @@
       <div>
         <span class="tag">Rust · ROS2 · Ongoing</span>
         <h3>Hybrid Aerial–Ground Robot</h3>
-        <p>
+        <p class="desc">
           Autonomy stack for a robot that can both drive and fly. The safety supervisor and planner are up
           first, and the rest of the ROS2 workspace is coming as I build it. Open to collaborators.
         </p>
@@ -670,11 +772,11 @@
       </div>
     </article>
 
-    <article class="card yellow" style="--i:5">
+    <article class="card extra yellow" style="--i:5">
       <div>
         <span class="tag">YOLOv5 · PyBullet</span>
         <h3>Troop Identifying Robot With Targeting Arm</h3>
-        <p>YOLOv5 detects people in real time and a simulated Baxter arm in PyBullet aims at them.</p>
+        <p class="desc">YOLOv5 detects people in real time and a simulated Baxter arm in PyBullet aims at them.</p>
         <div class="links">
           <a class="btn btn-red" href="https://github.com/harishkumar77/Autonomous-Troop-Identifying-Robot-with-Simulated-Targeting-Arm" target="_blank">View Code</a>
         </div>
@@ -689,11 +791,11 @@
       </div>
     </article>
 
-    <article class="card blue" style="--i:6">
+    <article class="card extra blue" style="--i:6">
       <div>
         <span class="tag">Hardware · Embedded</span>
         <h3>Mecanum Wheel Robot</h3>
-        <p>Mecanum rover with a 3-DOF arm and ultrasonic sensor, built for a space mission demo. Controlled from a phone over Bluetooth.</p>
+        <p class="desc">Mecanum rover with a 3-DOF arm and ultrasonic sensor, built for a space mission demo. Controlled from a phone over Bluetooth.</p>
       </div>
       <div class="panel">
         <!-- Paste the YouTube video ID for the mecanum robot demo between the quotes, e.g. data-yt="aBc123XyZ_0" -->
@@ -705,11 +807,11 @@
       </div>
     </article>
 
-    <article class="card peach" style="--i:7">
+    <article class="card extra peach" style="--i:7">
       <div>
         <span class="tag">Sensors · Deep learning · IRMAS 2023</span>
         <h3>Soil Moisture Prediction For Construction</h3>
-        <p>Sensors read the soil on site and a model predicts how long until it reaches the right moisture for a strong foundation.</p>
+        <p class="desc">Sensors read the soil on site and a model predicts how long until it reaches the right moisture for a strong foundation.</p>
         <div class="links">
           <a class="btn btn-red" href="1684394258547.jpg" target="_blank">Certificate</a>
         </div>
@@ -725,6 +827,8 @@
     </article>
 
   </div>
+
+  <div class="more-wrap"><button class="more-btn" type="button">Show 3 more projects</button></div>
 
   <!-- Experience + Education -->
   <section class="section" id="experience">
@@ -906,6 +1010,27 @@
       const next = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
       document.documentElement.setAttribute('data-theme', next);
       try { localStorage.setItem('theme', next); } catch (e) {}
+    });
+
+    // Phone: "Read more" on project text, and "Show more projects"
+    document.querySelectorAll('.card p.desc').forEach(p => {
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'read-more';
+      b.textContent = 'Read more';
+      b.addEventListener('click', () => {
+        const card = p.closest('.card');
+        card.classList.toggle('open');
+        b.textContent = card.classList.contains('open') ? 'Show less' : 'Read more';
+      });
+      p.after(b);
+      // hide the link when the text already fits in 3 lines
+      requestAnimationFrame(() => { if (p.scrollHeight <= p.clientHeight + 2) b.style.visibility = 'hidden'; });
+    });
+    const moreBtn = document.querySelector('.more-btn');
+    moreBtn.addEventListener('click', () => {
+      document.querySelector('.stack').classList.add('show-all');
+      moreBtn.parentNode.classList.add('hidden');
     });
 
     // Hide navbar when scrolling down, show it when scrolling up
